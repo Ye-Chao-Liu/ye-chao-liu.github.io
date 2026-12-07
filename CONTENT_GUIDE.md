@@ -160,7 +160,7 @@ Complete synthetic Activity example (`example-seminar.json`):
 }
 ```
 
-Supported types: invited-talk, talk, poster, seminar, academic-visit, workshop, academic-service, other. Links use `{ "label": "Event", "url": "https://verified-event-url" }` with a verified HTTP(S) URL.
+Supported `type` values are `invited-talk`, `talk`, `plenary talk`, `Keynote talk`, `contribute talk`, `poster`, `seminar`, `academic-visit`, `workshop`, `academic-service`, and `other`. The About page displays `contribute talk` as “Contributed talk”. Links use `{ "label": "Event", "url": "https://verified-event-url" }` with a verified HTTP(S) URL.
 
 About selects activities containing the featured person's ID, sorts descending by the recorded date, places undated records last, uses ID order for ties, and takes `site.about.activityLimit` (currently 5). Complete history remains intact. At present the five are CEMEE 2025, MATH+ Day 2025, MATH+ Spotlight 2025, SAMOP Bonn 2025, and QPQIS 2024. Three undated refereeing records are retained as academic-service activities, not assigned fictional dates.
 

@@ -33,7 +33,9 @@ export const publicationSchema = z.object({
   if(!p.doi && !p.arxiv && !p.url)ctx.addIssue({code:z.ZodIssueCode.custom,message:'Provide a DOI, arXiv ID, or verified URL'});
 });
 export const activitySchema = z.object({
-  id,type:z.enum(['invited-talk','talk','poster','seminar','academic-visit','workshop','academic-service','other']),title:text,date:academicDate.nullable(),location:text.optional(),organizer:text.optional(),description:text.optional(),participants:z.array(participant).min(1),projectIds:z.array(id),links,
+  id,
+  type:z.enum(['invited-talk','talk','plenary talk','Keynote talk','contribute talk','poster','seminar','academic-visit','workshop','academic-service','other']),
+  title:text,date:academicDate.nullable(),location:text.optional(),organizer:text.optional(),description:text.optional(),participants:z.array(participant).min(1),projectIds:z.array(id),links,
 }).strict();
 export type Person = z.infer<typeof personSchema>;
 export type Project = z.infer<typeof projectSchema>;

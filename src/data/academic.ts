@@ -26,4 +26,16 @@ export const highlightPublications=(id:string)=>newestFirst(academic.publication
 export const orderedHighlights=[...highlights].sort((a,b)=>a.order-b.order);
 export const publicationUrl=(p:AcademicData['publications'][number])=>p.doi?`https://doi.org/${p.doi}`:p.arxiv?`https://arxiv.org/abs/${p.arxiv}`:p.url!;
 export function formatDate(date:string|null){if(!date)return 'Date not recorded';const [y,m,d]=date.split('-');return d?`${d}/${m}/${y}`:m?`${m}/${y}`:y;}
-export const activityLabel=(type:string)=>({'invited-talk':'Invited talk',talk:'Talk',poster:'Poster',seminar:'Seminar','academic-visit':'Academic visit',workshop:'Workshop','academic-service':'Academic service',other:'Academic activity'}[type]||type);
+export const activityLabel = (type:string) => ({
+  'invited-talk': 'Invited talk',
+  talk: 'Talk',
+  'plenary talk': 'Plenary talk',
+  'Keynote talk': 'Keynote talk',
+  'contribute talk': 'Contributed talk',
+  poster: 'Poster',
+  seminar: 'Seminar',
+  'academic-visit': 'Academic visit',
+  workshop: 'Workshop',
+  'academic-service': 'Academic service',
+  other: 'Academic activity',
+}[type] || type);
