@@ -29,7 +29,7 @@ JSON uses double quotes, no comments, and no trailing commas. Every file's `id` 
 - **Project → people:** `participants` stores `personId` and the person's actual role. Use `Principal Investigator`, `Project Leader`, `Project Member`, or `Collaborator` as factually appropriate; other accurate role labels also work. The two existing projects retain Project Member.
 - **Publication → people:** `authors` is an ordered list. Add `personId` only for people with a local profile. External coauthors need only their name; never create empty profiles for them. `authorRoles` records verified first/corresponding/equal-contribution facts by internal person ID. This metadata is retained and validated but is not publicly rendered. Maintain it when updating a work; never change the author order to represent contribution roles. The presentation policy is `site.publications.showAuthorRoles: false` in `src/data/site.ts`; a future deliberate change can restore labels in the shared component.
 - **Publication → projects and highlights:** `projectIds` and `highlightIds` store stable IDs. Never infer grant attribution or project membership from similar subjects.
-- **Activity → people and projects:** `participants` contains person IDs and activity roles; `projectIds` is optional in meaning but always present as an array.
+- **Activity → people and projects:** `participants` contains person IDs. For talks and posters, list the people who presented. Include `projectIds` as an array, even when empty.
 - **Project → highlights:** `highlightIds` may connect verified project scope to editorial narratives.
 
 People's publications, projects, and activities are derived from these links. Projects' publications/activities and highlights' representative publications are also derived. Do not duplicate those lists inside the People file. The helpers in `academic.ts` already expose these views for future directories and detail pages. No future group pages have been created.
@@ -142,9 +142,9 @@ Set `highlightIds` to any applicable existing IDs: `verification`, `imperfect`, 
 
 `src/data/research.ts` holds the canonical title, short summary, detailed paragraphs, ID, and order. Home and Research use the same title and summary. Representative paper lists are derived from publication `highlightIds`; projects can independently use `highlightIds`. Do not turn research highlights into artificial funded projects.
 
-## 9–10. Add an activity and understand the latest five
+## 9–10. Add an activity or presentation
 
-Create `src/data/activities/<activity-id>.json`. Date formats follow the precision rules above. `null` explicitly means no reliable date. Never use today's date to fill a missing date. Optional fields are `location`, `organizer`, and `description`.
+Create `src/data/activities/<activity-id>.json`. Use the presentation date when known and the event's opening date otherwise. Enter the date at its known precision, or `null` if neither date can be established. For `location`, use the city name alone or `Online`. Use `title` for the event and add `presentationTitle` when the talk or poster title is verified.
 
 Complete synthetic Activity example (`example-seminar.json`):
 
@@ -154,7 +154,7 @@ Complete synthetic Activity example (`example-seminar.json`):
   "type": "seminar",
   "title": "Synthetic seminar example — not an actual event",
   "date": null,
-  "participants": [{ "personId": "example-person", "role": "Speaker" }],
+  "participants": [{ "personId": "example-person" }],
   "projectIds": ["example-project"],
   "links": []
 }
@@ -162,7 +162,7 @@ Complete synthetic Activity example (`example-seminar.json`):
 
 Supported `type` values are `invited-talk`, `talk`, `plenary talk`, `Keynote talk`, `contribute talk`, `poster`, `seminar`, `academic-visit`, `workshop`, `academic-service`, and `other`. The About page displays `contribute talk` as “Contributed talk”. Links use `{ "label": "Event", "url": "https://verified-event-url" }` with a verified HTTP(S) URL.
 
-About selects activities containing the featured person's ID, sorts descending by the recorded date, places undated records last, uses ID order for ties, and takes `site.about.activityLimit` (currently 5). Complete history remains intact. At present the five are CEMEE 2025, MATH+ Day 2025, MATH+ Spotlight 2025, SAMOP Bonn 2025, and QPQIS 2024. Three undated refereeing records are retained as academic-service activities, not assigned fictional dates.
+About displays the featured person's five most recent activities. **Talks** lists talks, seminars, and posters across all People records, grouped by year. Each entry leads with the event name and links it when an `Event` URL is available. Reference each presenter's existing `personId`. Use specific labels such as `Slides` or `Poster PDF` for public materials.
 
 ## 11. Update honors and awards
 

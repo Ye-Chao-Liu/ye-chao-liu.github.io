@@ -2,12 +2,12 @@
   "id": "quantum-2020",
   "type": "talk",
   "title": "Quantum 2020",
+  "presentationTitle": "Universally optimal verification of entangled states with non-demolition measurements",
   "date": "2020-10-19",
   "location": "Online",
   "participants": [
     {
-      "personId": "ye-chao-liu",
-      "role": "Speaker"
+      "personId": "ye-chao-liu"
     }
   ],
   "projectIds": [],

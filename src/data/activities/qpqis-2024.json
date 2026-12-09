@@ -2,13 +2,12 @@
   "id": "qpqis-2024",
   "type": "poster",
   "title": "QPQIS 2024",
+  "presentationTitle": "Entanglement Detection via Frank-Wolfe Algorithms",
   "date": "2024-10-22",
-  "endDate": "2024-10-24",
   "location": "Beijing",
   "participants": [
     {
-      "personId": "ye-chao-liu",
-      "role": "Presenter"
+      "personId": "ye-chao-liu"
     }
   ],
   "projectIds": [],

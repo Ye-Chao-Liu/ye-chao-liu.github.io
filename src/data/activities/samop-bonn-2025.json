@@ -2,12 +2,12 @@
   "id": "samop-bonn-2025",
   "type": "talk",
   "title": "DPG Spring Meeting of SAMOP",
+  "presentationTitle": "Beating the Optimal Verification of Entangled States via Collective Strategies",
   "date": "2025-03-11",
   "location": "Bonn",
   "participants": [
     {
-      "personId": "ye-chao-liu",
-      "role": "Speaker"
+      "personId": "ye-chao-liu"
     }
   ],
   "projectIds": [],

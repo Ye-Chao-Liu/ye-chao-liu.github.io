@@ -2,12 +2,12 @@
   "id": "mathplus-day-2025",
   "type": "poster",
   "title": "MATH+ Day 2025",
+  "presentationTitle": "Entanglement Detection via Frank-Wolfe Algorithms",
   "date": "2025-11-17",
   "location": "Berlin",
   "participants": [
     {
-      "personId": "ye-chao-liu",
-      "role": "Presenter"
+      "personId": "ye-chao-liu"
     }
   ],
   "projectIds": [],

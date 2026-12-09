@@ -1,16 +1,14 @@
 {
   "id": "ampd-2026",
-  "type": "workshop",
-  "title": "18th Annual Meeting Photonic Devices (AMPD 2026)",
-  "date": "2026-04-28",
-  "endDate": "2026-04-30",
-  "location": "Zuse Institute Berlin, Germany",
-  "organizer": "Computational Nano Optics group, Zuse Institute Berlin",
+  "type": "talk",
+  "title": "AMPD 2026",
+  "presentationTitle": "Prescriptive preparation and verification of nonstabilizer states",
+  "date": "2026-04-30",
+  "location": "Berlin",
   "description": "Held from 28 to 30 April 2026.",
   "participants": [
     {
-      "personId": "ye-chao-liu",
-      "role": "Participant"
+      "personId": "ye-chao-liu"
     }
   ],
   "projectIds": [],

@@ -4,7 +4,7 @@ import { resolve, relative, sep } from 'node:path';
 
 const origin = 'https://ye-chao-liu.github.io';
 const root = resolve('dist');
-const routes = ['/', '/research/', '/publications/', '/projects/', '/about/'];
+const routes = ['/', '/research/', '/publications/', '/projects/', '/talks/', '/about/'];
 const read = file => readFileSync(file, 'utf8');
 const walk = dir => readdirSync(dir).flatMap(name => {
   const file = resolve(dir, name);

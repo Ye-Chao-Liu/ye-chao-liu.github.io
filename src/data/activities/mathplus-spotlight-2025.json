@@ -2,12 +2,12 @@
   "id": "mathplus-spotlight-2025",
   "type": "talk",
   "title": "MATH+ Spotlight talks 2025 (summer)",
+  "presentationTitle": "Entanglement Detection via Frank-Wolfe Algorithms",
   "date": "2025-04-23",
   "location": "Online",
   "participants": [
     {
-      "personId": "ye-chao-liu",
-      "role": "Speaker"
+      "personId": "ye-chao-liu"
     }
   ],
   "projectIds": [],

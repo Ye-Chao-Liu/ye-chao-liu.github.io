@@ -35,11 +35,11 @@ export const publicationSchema = z.object({
 export const activitySchema = z.object({
   id,
   type:z.enum(['invited-talk','talk','plenary talk','Keynote talk','contribute talk','poster','seminar','academic-visit','workshop','academic-service','other']),
-  title:text,date:academicDate.nullable(),location:text.optional(),organizer:text.optional(),description:text.optional(),participants:z.array(participant).min(1),projectIds:z.array(id),links,
-  endDate:academicDate.optional(),
-}).strict().refine(activity => !activity.endDate || (
-  activity.date?.length === 10 && activity.endDate.length === 10 && activity.endDate > activity.date
-), {path:['endDate'],message:'Use full dates for an activity range, with endDate after date'});
+  title:text,presentationTitle:text.optional(),date:academicDate.nullable(),
+  location:text.regex(/^[^,/;()\r\n]+$/, 'Use a single city name or Online').optional(),
+  description:text.optional(),
+  participants:z.array(participant.pick({personId:true})).min(1),projectIds:z.array(id),links,
+}).strict();
 export type Person = z.infer<typeof personSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Publication = z.infer<typeof publicationSchema>;

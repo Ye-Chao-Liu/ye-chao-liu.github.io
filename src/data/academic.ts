@@ -1,4 +1,4 @@
-import { schemas, highlightSchema, validateReferences, type AcademicData } from './schema';
+import { schemas, highlightSchema, validateReferences, type AcademicData, type Activity } from './schema';
 import { highlights } from './research';
 import { site } from './site';
 const files = {
@@ -20,20 +20,23 @@ export function newestFirst<T extends {id:string}>(records:T[],date:(r:T)=>strin
 export const personPublications=(id:string)=>academic.publications.filter(p=>p.authors.some(a=>a.personId===id));
 export const personProjects=(id:string)=>academic.projects.filter(p=>p.participants.some(a=>a.personId===id));
 export const personActivities=(id:string)=>newestFirst(academic.activities.filter(a=>a.participants.some(p=>p.personId===id)),a=>a.date);
+const presentationTypes = new Set<Activity['type']>([
+  'invited-talk', 'talk', 'plenary talk', 'Keynote talk', 'contribute talk', 'seminar', 'poster',
+]);
+export const presentations = newestFirst(
+  academic.activities.filter(activity => presentationTypes.has(activity.type)),
+  activity => activity.date,
+);
+export const activityEventLink = (activity: Activity) => activity.links.find(link => link.label === 'Event');
 export const projectPublications=(id:string)=>academic.publications.filter(p=>p.projectIds.includes(id));
 export const projectActivities=(id:string)=>academic.activities.filter(a=>a.projectIds.includes(id));
 export const highlightPublications=(id:string)=>newestFirst(academic.publications.filter(p=>p.highlightIds.includes(id)),publicationDate);
 export const orderedHighlights=[...highlights].sort((a,b)=>a.order-b.order);
 export const publicationUrl=(p:AcademicData['publications'][number])=>p.doi?`https://doi.org/${p.doi}`:p.arxiv?`https://arxiv.org/abs/${p.arxiv}`:p.url!;
-export function formatDate(date: string | null, endDate?: string) {
+export function formatDate(date: string | null) {
   if (!date) return 'Date not recorded';
   const [year, month, day] = date.split('-');
-  const start = day ? `${day}/${month}/${year}` : month ? `${month}/${year}` : year;
-  if (!endDate) return start;
-
-  const [endYear, endMonth, endDay] = endDate.split('-');
-  if (endYear === year && endMonth === month) return `${day}–${endDay}/${month}/${year}`;
-  return `${start} – ${endDay}/${endMonth}/${endYear}`;
+  return day ? `${day}/${month}/${year}` : month ? `${month}/${year}` : year;
 }
 export const activityLabel = (type:string) => ({
   'invited-talk': 'Invited talk',

@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { primaryPerson as person,personActivities,activityLabel,formatDate } from '../data/academic';
+import { primaryPerson as person,personActivities,activityLabel,activityEventLink,formatDate } from '../data/academic';
 import { site } from '../data/site';
+import { href } from '../i18n/ui';
 const awards=person.awards.filter(a=>site.about.awardIds.includes(a.id));
 const activities=personActivities(person.id).slice(0,site.about.activityLimit);
 ---
@@ -13,10 +14,10 @@ const activities=personActivities(person.id).slice(0,site.about.activityLimit);
 <section class="cv-section" id="activities">
   <h2>Academic activities</h2>
   {activities.map(activity => {
-    const eventUrl = activity.links.find(link => link.label === 'Event')?.url;
+    const eventUrl = activityEventLink(activity)?.url;
     return (
       <div class="cv-row" data-activity={activity.id}>
-        <span>{formatDate(activity.date, activity.endDate)}</span>
+        <span>{formatDate(activity.date)}</span>
         <div>
           <h3>{eventUrl ? <a class="activity-link" href={eventUrl}>{activity.title}</a> : activity.title}</h3>
           <p>{activityLabel(activity.type)}{activity.location && ` · ${activity.location}`}</p>
@@ -24,6 +25,7 @@ const activities=personActivities(person.id).slice(0,site.about.activityLimit);
       </div>
     );
   })}
+  <a class="text-link" href={href('talks/')}>All talks &amp; posters</a>
 </section>
 </div></div></Layout>
 

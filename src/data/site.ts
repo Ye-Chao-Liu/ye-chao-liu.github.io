@@ -8,7 +8,7 @@ export const site = {
     full: 'My research connects quantum measurements, information analysis, mathematical models, and computational methods. These approaches inform one another and address different aspects of understanding and utilizing quantum systems.',
   },
   researchSubtitle: 'Quantum measurement strategies, information analysis, statistical inference, and computational methods.',
-  navigation: [ {path:'',label:'home'}, {path:'research/',label:'research'}, {path:'publications/',label:'publications'}, {path:'projects/',label:'projects'}, {path:'about/',label:'about'} ] as const,
+  navigation: [ {path:'',label:'home'}, {path:'research/',label:'research'}, {path:'publications/',label:'publications'}, {path:'projects/',label:'projects'}, {path:'talks/',label:'talks'}, {path:'about/',label:'about'} ] as const,
   publications: { showAuthorRoles: false, pageSize: 10 },
   about: { awardIds:['outstanding-doctoral-dissertation','beijing-outstanding-graduate'], activityLimit:5 },
 };

@@ -2,12 +2,12 @@
   "id": "verification-workshop-2019",
   "type": "talk",
   "title": "Mini-Workshop on Quantum Verification",
+  "presentationTitle": "Efficient verification of Dicke states",
   "date": "2019-08-16",
   "location": "Shanghai",
   "participants": [
     {
-      "personId": "ye-chao-liu",
-      "role": "Speaker"
+      "personId": "ye-chao-liu"
     }
   ],
   "projectIds": [],

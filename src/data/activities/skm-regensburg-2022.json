@@ -2,12 +2,12 @@
   "id": "skm-regensburg-2022",
   "type": "talk",
   "title": "DPG Meeting of SKM",
+  "presentationTitle": "Verifying arbitrary entangled state with homogeneous local measurements",
   "date": "2022-09-05",
   "location": "Regensburg",
   "participants": [
     {
-      "personId": "ye-chao-liu",
-      "role": "Speaker"
+      "personId": "ye-chao-liu"
     }
   ],
   "projectIds": [],

@@ -2,12 +2,12 @@
   "id": "qescape-2026",
   "type": "contribute talk",
   "title": "Q-ESCAPE 2026",
+  "presentationTitle": "Unified toolbox for multipartite entanglement certification",
   "date": "2026-12-09",
   "location": "Shenzhen",
   "participants": [
     {
-      "personId": "ye-chao-liu",
-      "role": "Speaker"
+      "personId": "ye-chao-liu"
     }
   ],
   "projectIds": [],
