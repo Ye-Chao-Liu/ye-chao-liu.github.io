@@ -2,7 +2,7 @@
   "id": "qip-2023",
   "type": "poster",
   "title": "Quantum Information Processing 2023",
-  "date": "2023-02",
+  "date": "2023-02-07",
   "location": "Ghent",
   "participants": [
     {
@@ -11,5 +11,10 @@
     }
   ],
   "projectIds": [],
-  "links": []
+  "links": [
+    {
+      "label": "Event",
+      "url": "https://qip.iaqi.org/2023/"
+    }
+  ]
 }

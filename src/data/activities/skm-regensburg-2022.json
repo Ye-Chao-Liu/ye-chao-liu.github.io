@@ -2,7 +2,7 @@
   "id": "skm-regensburg-2022",
   "type": "talk",
   "title": "DPG Meeting of SKM",
-  "date": "2022-09",
+  "date": "2022-09-05",
   "location": "Regensburg",
   "participants": [
     {
@@ -11,5 +11,10 @@
     }
   ],
   "projectIds": [],
-  "links": []
+  "links": [
+    {
+      "label": "Event",
+      "url": "https://regensburg22.dpg-tagungen.de/"
+    }
+  ]
 }

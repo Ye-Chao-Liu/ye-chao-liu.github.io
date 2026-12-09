@@ -2,7 +2,7 @@
   "id": "qescape-2026",
   "type": "contribute talk",
   "title": "Q-ESCAPE 2026",
-  "date": "2026-12",
+  "date": "2026-12-09",
   "location": "Shenzhen",
   "participants": [
     {
@@ -11,5 +11,10 @@
     }
   ],
   "projectIds": [],
-  "links": []
+  "links": [
+    {
+      "label": "Event",
+      "url": "https://quantum-dynamics.tech/q-escape-2026/"
+    }
+  ]
 }

@@ -2,7 +2,7 @@
   "id": "cemee-2025",
   "type": "invited-talk",
   "title": "CEMEE 2025",
-  "date": "2025-12",
+  "date": "2025-12-20",
   "location": "Chongqing / Online",
   "participants": [
     {
@@ -11,5 +11,10 @@
     }
   ],
   "projectIds": [],
-  "links": []
+  "links": [
+    {
+      "label": "Event",
+      "url": "https://b2b.csoe.org.cn/meeting/CEMEE2025.html"
+    }
+  ]
 }

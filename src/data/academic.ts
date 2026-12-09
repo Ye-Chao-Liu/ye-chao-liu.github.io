@@ -25,7 +25,16 @@ export const projectActivities=(id:string)=>academic.activities.filter(a=>a.proj
 export const highlightPublications=(id:string)=>newestFirst(academic.publications.filter(p=>p.highlightIds.includes(id)),publicationDate);
 export const orderedHighlights=[...highlights].sort((a,b)=>a.order-b.order);
 export const publicationUrl=(p:AcademicData['publications'][number])=>p.doi?`https://doi.org/${p.doi}`:p.arxiv?`https://arxiv.org/abs/${p.arxiv}`:p.url!;
-export function formatDate(date:string|null){if(!date)return 'Date not recorded';const [y,m,d]=date.split('-');return d?`${d}/${m}/${y}`:m?`${m}/${y}`:y;}
+export function formatDate(date: string | null, endDate?: string) {
+  if (!date) return 'Date not recorded';
+  const [year, month, day] = date.split('-');
+  const start = day ? `${day}/${month}/${year}` : month ? `${month}/${year}` : year;
+  if (!endDate) return start;
+
+  const [endYear, endMonth, endDay] = endDate.split('-');
+  if (endYear === year && endMonth === month) return `${day}–${endDay}/${month}/${year}`;
+  return `${start} – ${endDay}/${endMonth}/${endYear}`;
+}
 export const activityLabel = (type:string) => ({
   'invited-talk': 'Invited talk',
   talk: 'Talk',

@@ -2,7 +2,7 @@
   "id": "samop-bonn-2025",
   "type": "talk",
   "title": "DPG Spring Meeting of SAMOP",
-  "date": "2025-03",
+  "date": "2025-03-11",
   "location": "Bonn",
   "participants": [
     {
@@ -11,5 +11,10 @@
     }
   ],
   "projectIds": [],
-  "links": []
+  "links": [
+    {
+      "label": "Event",
+      "url": "https://bonn25.dpg-tagungen.de/"
+    }
+  ]
 }

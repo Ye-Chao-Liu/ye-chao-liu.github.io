@@ -2,7 +2,7 @@
   "id": "young-researchers-2020",
   "type": "talk",
   "title": "Young Researchers Forum on Quantum Information Science",
-  "date": "2020-08",
+  "date": "2020-08-27",
   "location": "Taiwan / Online",
   "participants": [
     {
@@ -11,5 +11,10 @@
     }
   ],
   "projectIds": [],
-  "links": []
+  "links": [
+    {
+      "label": "Event",
+      "url": "https://www.ncts.ncku.edu.tw/phys/qis/200826/"
+    }
+  ]
 }

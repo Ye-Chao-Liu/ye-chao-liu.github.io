@@ -2,7 +2,7 @@
   "id": "mathplus-spotlight-2025",
   "type": "talk",
   "title": "MATH+ Spotlight talks 2025 (summer)",
-  "date": "2025-04",
+  "date": "2025-04-23",
   "location": "Online",
   "participants": [
     {
@@ -11,5 +11,10 @@
     }
   ],
   "projectIds": [],
-  "links": []
+  "links": [
+    {
+      "label": "Event",
+      "url": "https://mathplus.de/research-2/spotlight/"
+    }
+  ]
 }
